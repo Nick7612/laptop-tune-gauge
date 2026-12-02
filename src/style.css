@@ -140,35 +140,63 @@ h1.subtitle {
   letter-spacing: 2px;
 }
 
-.gaugeBox {
-  margin: 10px auto;
+.gauges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin: 20px auto;
 }
 
-svg.gauge {
-  width: min(92vw, 420px);
+.gaugeCard {
+  background: rgba(40, 0, 0, 0.55);
+  border: 4px outset #ff4444;
+  border-radius: 16px;
+  padding: 14px 18px 18px;
+  min-width: 300px;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 0 24px rgba(255, 0, 0, 0.25);
+}
+
+.gaugeTitle {
+  font-family: Impact, 'Arial Black', sans-serif;
+  color: #ff2222;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #400;
+  margin-bottom: 6px;
+}
+
+.gauge {
+  width: min(92vw, 300px);
   height: auto;
   display: block;
   margin: 0 auto;
 }
 
-.gaugeTick {
-  stroke: #999999;
+.gaugeRim {
+  fill: #a30000;
+  stroke: #5c0000;
+  stroke-width: 3;
+}
+
+.gaugeFace {
+  fill: #f7ecd7;
+  stroke: #8f0000;
   stroke-width: 2;
 }
 
-.gaugeArcBg {
+.gaugeZone {
   fill: none;
-  stroke: #4d0000;
-  stroke-width: 24;
+  stroke: #ff1010;
+  stroke-width: 22;
   stroke-linecap: butt;
 }
 
-.gaugeArcFg {
-  fill: none;
-  stroke: #ff1010;
-  stroke-width: 24;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.8));
+.gaugeTick {
+  stroke: #333333;
+  stroke-width: 2;
 }
 
 .gaugeNeedle {
@@ -177,20 +205,18 @@ svg.gauge {
   stroke-linecap: round;
 }
 
-.gaugeTxt {
-  font-family: Impact, 'Arial Black', sans-serif;
-  fill: #ff5555;
-  font-size: 17px;
+.gaugeHub {
+  fill: #8f0000;
 }
 
-.gaugeTxtSm {
-  font-family: 'Courier New', monospace;
-  fill: #ff7777;
-  font-size: 12px;
+.gaugeNum {
+  font-family: Impact, 'Arial Black', sans-serif;
+  fill: #222222;
+  font-size: 16px;
 }
 
 #lcdWrap {
-  margin: 14px 0;
+  margin: 10px 0 4px;
 }
 
 #lcd {

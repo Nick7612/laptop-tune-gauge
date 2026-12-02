@@ -1,19 +1,5 @@
 import { useEffect, useState } from 'react'
-
-const CX = 150
-const CY = 150
-
-function modeOf(val: number, nosOn: boolean): string {
-  if (nosOn) return 'N.O.S.!!!'
-  if (val >= 9.5) return 'NOS ABSOLUTE'
-  if (val >= 8) return 'NOS RUSH'
-  if (val >= 6) return 'LIGHTSPEED'
-  if (val >= 5) return 'WARP'
-  if (val >= 3) return 'MONSTER'
-  if (val >= 2) return 'GALLIC RUMBLE'
-  if (val >= 1) return 'INTERCEPTOR'
-  return 'STOCK'
-}
+import Gauge from './Gauge'
 
 function nextValue(prev: number, noboost: boolean, nosOn: boolean): number {
   let nv = prev
@@ -41,7 +27,8 @@ export default function App() {
     return () => clearInterval(id)
   }, [noboost, nosOn])
 
-  const angle = (1 - v / 10) * 180
+  const boost = noboost ? v * 0.5 : Math.min(10, v * (nosOn ? 2.2 : 1))
+  const warp = v * 15
 
   const toggleNoBoost = () => {
     const nb = !noboost
@@ -61,17 +48,6 @@ export default function App() {
     setV(Math.random() * 10)
   }
 
-  const ticks = Array.from({ length: 11 }, (_, i) => {
-    const a = (1 - i / 10) * 180 * (Math.PI / 180)
-    const x1 = CX + 68 * Math.cos(a)
-    const y1 = CY - 68 * Math.sin(a)
-    const x2 = CX + 80 * Math.cos(a)
-    const y2 = CY - 80 * Math.sin(a)
-    return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} className="gaugeTick" />
-  })
-
-  const modeLabel = 'MODE: ' + modeOf(v, nosOn)
-
   return (
     <div className="page">
       <div className="marquee">
@@ -88,27 +64,32 @@ export default function App() {
 
       <div className="counter">YOU ARE VISITOR #{String(visits).slice(-7)}</div>
 
-      <div className="gaugeBox">
-        <svg className="gauge" viewBox="0 0 300 190">
-          <path className="gaugeArcBg" d="M 75 150 A 75 75 0 0 1 225 150" />
-          <path className="gaugeArcFg" d="M 75 150 A 75 75 0 0 1 225 150" />
-          <g>{ticks}</g>
-          <g transform={`rotate(${angle} ${CX} ${CY})`}>
-            <line x1={CX} y1={CY} x2={CX - 75} y2={CY} className="gaugeNeedle" />
-          </g>
-          <text className="gaugeTxtSm" x={28} y={172} textAnchor="middle">
-            0
-          </text>
-          <text className="gaugeTxtSm" x={272} y={172} textAnchor="middle">
-            10
-          </text>
-        </svg>
+      <div className="gauges">
+        <Gauge
+          min={0}
+          max={10}
+          value={v}
+          label="LAPTOP TUNE"
+          redZoneAbove={7}
+          lcdText={'TUNE // ' + v.toFixed(1)}
+        />
+        <Gauge
+          min={0}
+          max={10}
+          value={boost}
+          label="NOS BOOST"
+          redZoneAbove={6.5}
+          lcdText={'NOS // ' + boost.toFixed(1) + ' PSI'}
+        />
+        <Gauge
+          min={0}
+          max={150}
+          value={warp}
+          label="WARP DRIVE"
+          redZoneAbove={110}
+          lcdText={'WARP // ' + Math.round(warp) + ' MPH'}
+        />
       </div>
-
-      <div id="lcdWrap">
-        <div id="lcd">{'TUNE // ' + v.toFixed(1)}</div>
-      </div>
-      <div id="modeLabel">{modeLabel}</div>
 
       <div className="controls">
         <button id="btnNoBoost" className="tune-btn" onClick={toggleNoBoost}>
