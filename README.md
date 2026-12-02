@@ -6,7 +6,7 @@
 
 ## The #1 Most Fluctuating Laptop Tune Gauge On The Internet
 
-A totally radical, super fast, absolutely furious laptop tune gauge that:
+A totally radical, super fast, absolutely furious **web app** that:
 
 - Fluctuates with the raw power of **NOS BOOST** and other tuney things
 - Reads your laptop's **TUNE** level anywhere from `0.0` to `10.0`
@@ -16,7 +16,15 @@ A totally radical, super fast, absolutely furious laptop tune gauge that:
 
 - 🔴 **NOS MODE**: Hold on tight. The needle goes NUTS.
 - 🚫 **NO BOOST**: Slams the laptop back to stock. The struggle is real.
-- 🎲 **RandoMeterron**: Pure chaotic tuning. May or may not result in Final Boss.
+- 🎲 **RandoMeterron**: Randomizes the tune. Chaos mode.
+
+## Tech Specs
+
+- **Framework**: Vite + React + TypeScript
+- **Gauge Type**: Analog turbogauge-style laptop tuneometer
+- **Display**: Red LED readout
+- **Fluctuation Rate**: Extremely
+- **Aesthetic**: Super 2000s esque
 
 ## Controls
 
@@ -26,23 +34,23 @@ A totally radical, super fast, absolutely furious laptop tune gauge that:
 | **N.O.S. MODE** | Nitrous injection engaged. Fluctuation is now FURIOUS. |
 | **RandoMeterron** | Randomizes the tune. Chaos mode. |
 
-## Tech Specs
+## Run It
 
-- **Gauge Type**: Analog turbogauge-style laptop tuneometer
-- **Display**: Red LED readout
-- **Fluctuation Rate**: Extremely
-- **Aesthetic**: Super 2000s esque
+```bash
+git clone https://github.com/Nick7612/laptop-tune-gauge.git
+cd laptop-tune-o-matic
+npm install
+npm run dev
+```
+
+Then open the URL Vite prints (usually `http://localhost:5173`) and get FURIOUS.
 
 ## Deploy
 
 ```bash
-# Clone at your own risk
-git clone https://github.com/Nick7612/laptop-tune-gauge.git
-cd laptop-tune-gauge
-python3 -m http.server 6969
+npm run build
+npm run preview
 ```
-
-Then open `http://localhost:6969` and get FURIOUS.
 
 ## License
 
